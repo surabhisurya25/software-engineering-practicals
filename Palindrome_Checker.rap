@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RAPTOR flowchart source: Palindrome Checker
+     Algorithm:
+       GET word
+       left <- 1
+       right <- Length_Of(word)
+       isPalindrome <- true
+       WHILE left < right
+           IF Get_Character(word, left) != Get_Character(word, right)
+               isPalindrome <- false
+               left <- right
+           ELSE
+               left <- left + 1
+               right <- right - 1
+           END IF
+       END WHILE
+       IF isPalindrome THEN PUT "Palindrome" ELSE PUT "Not a Palindrome"
+-->
+<RAPTOR>
+  <Main>
+    <Start />
+    <Input prompt="Enter a string:" variable="word" />
+    <Assignment expression="left = 1" />
+    <Assignment expression="right = Length_Of(word)" />
+    <Assignment expression="isPalindrome = true" />
+    <Loop condition="left &lt; right">
+      <Selection condition='Get_Character(word, left) != Get_Character(word, right)'>
+        <Then>
+          <Assignment expression="isPalindrome = false" />
+          <Assignment expression="left = right" />
+        </Then>
+        <Else>
+          <Assignment expression="left = left + 1" />
+          <Assignment expression="right = right - 1" />
+        </Else>
+      </Selection>
+    </Loop>
+    <Selection condition="isPalindrome = true">
+      <Then><Output expression='"The string is a Palindrome"' /></Then>
+      <Else><Output expression='"The string is NOT a Palindrome"' /></Else>
+    </Selection>
+    <End />
+  </Main>
+</RAPTOR>
